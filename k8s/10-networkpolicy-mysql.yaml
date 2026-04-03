@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mysql-only-from-business-services
+  namespace: petclinic
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: customers-service
+        - podSelector:
+            matchLabels:
+              app: visits-service
+        - podSelector:
+            matchLabels:
+              app: vets-service
+      ports:
+        - protocol: TCP
+          port: 3306

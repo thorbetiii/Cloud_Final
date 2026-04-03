@@ -19,7 +19,7 @@ spec:
           command: ["sh", "-c", "until nc -z config-server 8888; do echo waiting for config-server; sleep 5; done"]
       containers:
         - name: discovery-server
-          image: petclinic/discovery-server:local
+          image: petclinic/discovery-server:final
           imagePullPolicy: Never
           ports:
             - containerPort: 8761

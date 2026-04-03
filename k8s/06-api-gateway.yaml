@@ -22,15 +22,26 @@ spec:
           command: ["sh", "-c", "until nc -z discovery-server 8761; do echo waiting for discovery-server; sleep 5; done"]
       containers:
         - name: api-gateway
-          image: petclinic/api-gateway:local
+          image: petclinic/api-gateway:final
           imagePullPolicy: Never
           ports:
             - containerPort: 8080
           env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: docker,mysql
             - name: SPRING_CONFIG_IMPORT
               value: optional:configserver:http://config-server:8888
             - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
               value: http://discovery-server:8761/eureka
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql:3306/petclinic?allowPublicKeyRetrieval=true&useSSL=false
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
           readinessProbe:
             tcpSocket:
               port: 8080
