@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: config-server
-          image: petclinic/config-server:local
+          image: petclinic/config-server:final
           imagePullPolicy: Never
           ports:
             - containerPort: 8888
