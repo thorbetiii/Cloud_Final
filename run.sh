@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 
 NAMESPACE="petclinic"
 IMAGE_PREFIX="petclinic"
-TAG="%{TAG:-final}"
+TAG="${TAG:-final}"
 DOCKERFILE="Dockerfile.service"
 
 SERVICES=(
