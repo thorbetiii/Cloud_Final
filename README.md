@@ -57,7 +57,7 @@ This makes the project easier to understand, easier to deploy, and better aligne
 
 ### 1. Repository Slimming
 The original multi-module repository was reduced to only the required services.  
-The root `pom.xml` was updated so the project only includes the selected modules.
+The root `pom.xml` file was updated to include only the selected modules.
 
 ### 2. Unified Docker Build Process
 A custom `Dockerfile.service` was created to build multiple services using a single Dockerfile and a build argument (`MODULE`).
@@ -164,6 +164,7 @@ High-level flow:
 ├── mvnw
 ├── mvnw.cmd
 └── pom.xml
+```
 
 ## Verified Features
 
